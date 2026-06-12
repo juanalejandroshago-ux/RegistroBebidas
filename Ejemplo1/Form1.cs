@@ -1,4 +1,5 @@
 using Calificaciones.Cafeteria;
+using Ejemplo1;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,18 +24,28 @@ namespace App3A.Cafeteria
 
         private void rdbCaliente_CheckedChanged(object sender, EventArgs e)
         {
-            ActualizarEtiqueta();
+            if (rdbCaliente.Checked)
+            {
+                lblExtra.Text = "Temperatura";
+            }
         }
 
-        private void rdbFria_CheckedChanged(object sender, EventArgs e)
+        private void rdbFrio_CheckedChanged(object sender, EventArgs e)
         {
-            ActualizarEtiqueta();
+            if (rdbFrio.Checked)
+            {
+                lblExtra.Text = "Cantidad de hielos";
+            }
         }
 
         private void rdbAlcohol_CheckedChanged(object sender, EventArgs e)
         {
-            ActualizarEtiqueta();
+            if (rdbAlcohol.Checked)
+            {
+                lblExtra.Text = "Cantidad de alcohol";
+            }
         }
+
 
         private void btnAgregar_Click(object sender, EventArgs e)
         {
@@ -43,20 +54,24 @@ namespace App3A.Cafeteria
             string tamano = cmbTamano.Text.Trim();
             float precio = float.Parse(txtPrecio.Text.Trim());
             int extra = int.Parse(txtExtra.Text.Trim());
-
             if (rdbCaliente.Checked)
             {
                 bebidas.Add(new BebidaCaliente(nombre, tamano, precio, extra));
             }
-            else
+            else if (rdbFrio.Checked)
             {
                 bebidas.Add(new BebidaFria(nombre, tamano, precio, extra));
             }
+            else if (rdbAlcohol.Checked)
+            {
+                bebidas.Add(new BebidaAlcoholica(nombre, tamano, precio, extra));
+            }
 
-            MessageBox.Show("Bebida agregada Correctamente tienes " + bebidas.Count + " Bebidas registradas");
+            ActualizarListado();
+
+            MessageBox.Show("Bebida agregada correctamente.");
             Limpiarcomponentes();
         }
-
         private void Limpiarcomponentes()
         {
             txtNombre.Clear();
@@ -64,31 +79,17 @@ namespace App3A.Cafeteria
             txtExtra.Clear();
             cmbTamano.SelectedIndex = -1;
         }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+       
+        private void ActualizarListado()
         {
+            txtListado.Clear();
 
-        }
-        private void ActualizarEtiqueta()
-        {
-            lblExtra.Text = "";
-            if (rdbCaliente.Checked)
+            foreach (Bebida bebida in bebidas)
             {
-                lblExtra.Text = "Temperatura";
+                txtListado.AppendText(bebida.Nombre + Environment.NewLine);
             }
-            else if (rdbFrio.Checked)
-            {
-                lblExtra.Text = "Cantidad de hielos";
-            }
-            else if (rdbAlcohol.Checked)
-            {
-                lblExtra.Text = "Cantidad de alcohol";
-            }
-        }
 
-        private void cmbTamano_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
+            lblContador.Text = bebidas.Count + " bebidas registradas";
         }
     }
 }

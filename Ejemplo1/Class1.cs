@@ -9,30 +9,29 @@ namespace Calificaciones.Cafeteria
     internal class Bebida
     {
         //atributos 
-        protected string Nombre;
-        protected string Tamaño;
-        protected float Precio;
+        protected string nombre;
+        protected string tamano;
+        protected float precio;
 
-        //propiedades
-        public string nombre
+        public string Nombre
         {
-            get { return Nombre; }
-            set { Nombre = value; }
+            get { return nombre; }
+            set { nombre = value; }
         }
 
-        public string tamaño
+        public string Tamano
         {
-            get { return Tamaño; }
-            set { Tamaño = value; }
+            get { return tamano; }
+            set { tamano = value; }
         }
 
-        private float precio
+        public float Precio
         {
-            get { return Precio; }
+            get { return precio; }
             set
             {
                 if (value > 0)
-                    Precio = value;
+                    precio = value;
             }
         }
 
@@ -40,7 +39,7 @@ namespace Calificaciones.Cafeteria
         public Bebida(string _nombre, string _tamaño, float _precio)
         {
             Nombre = _nombre;
-            Tamaño = _tamaño;
+            Tamano = _tamaño;
             Precio = _precio;
         }
 
@@ -48,14 +47,14 @@ namespace Calificaciones.Cafeteria
         public Bebida()
         {
             Nombre = "";
-            Tamaño = "";
+            Tamano = "";
             Precio = 0.0F;
         }
 
         //metodos 
         public virtual string Preparar()
         {
-            return "Preparando un : " + Nombre + " de tamaño : " + Tamaño;
+            return "Preparando un : " + Nombre + " de tamaño : " + Tamano;
         }
 
         public void Descuento(float descuento)

@@ -42,11 +42,16 @@
             rdbFrio = new RadioButton();
             rdbCaliente = new RadioButton();
             groupBox2 = new GroupBox();
+            lblContador = new Label();
+            label4 = new Label();
+            txtListado = new TextBox();
             groupBox1.SuspendLayout();
+            groupBox2.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
             // 
+            groupBox1.BackColor = Color.Azure;
             groupBox1.Controls.Add(rdbAlcohol);
             groupBox1.Controls.Add(btnAgregar);
             groupBox1.Controls.Add(txtExtra);
@@ -59,7 +64,7 @@
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(rdbFrio);
             groupBox1.Controls.Add(rdbCaliente);
-            groupBox1.Font = new Font("Microsoft Sans Serif", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            groupBox1.Font = new Font("Arial Rounded MT Bold", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox1.Location = new Point(12, 15);
             groupBox1.Margin = new Padding(3, 4, 3, 4);
             groupBox1.Name = "groupBox1";
@@ -72,17 +77,20 @@
             // rdbAlcohol
             // 
             rdbAlcohol.AutoSize = true;
-            rdbAlcohol.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rdbAlcohol.Font = new Font("Arial Rounded MT Bold", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            rdbAlcohol.ForeColor = SystemColors.HotTrack;
             rdbAlcohol.Location = new Point(96, 100);
             rdbAlcohol.Name = "rdbAlcohol";
-            rdbAlcohol.Size = new Size(179, 24);
+            rdbAlcohol.Size = new Size(178, 24);
             rdbAlcohol.TabIndex = 2;
             rdbAlcohol.TabStop = true;
             rdbAlcohol.Text = "Bebida alcoholica";
             rdbAlcohol.UseVisualStyleBackColor = true;
+            rdbAlcohol.CheckedChanged += rdbAlcohol_CheckedChanged;
             // 
             // btnAgregar
             // 
+            btnAgregar.ForeColor = SystemColors.HotTrack;
             btnAgregar.Location = new Point(118, 655);
             btnAgregar.Margin = new Padding(3, 4, 3, 4);
             btnAgregar.Name = "btnAgregar";
@@ -103,9 +111,10 @@
             // lblExtra
             // 
             lblExtra.AutoSize = true;
+            lblExtra.ForeColor = SystemColors.HotTrack;
             lblExtra.Location = new Point(11, 525);
             lblExtra.Name = "lblExtra";
-            lblExtra.Size = new Size(163, 29);
+            lblExtra.Size = new Size(158, 27);
             lblExtra.TabIndex = 8;
             lblExtra.Text = "Temperatura";
             // 
@@ -116,16 +125,16 @@
             cmbTamano.Location = new Point(11, 449);
             cmbTamano.Margin = new Padding(3, 4, 3, 4);
             cmbTamano.Name = "cmbTamano";
-            cmbTamano.Size = new Size(360, 37);
+            cmbTamano.Size = new Size(360, 35);
             cmbTamano.TabIndex = 7;
-            cmbTamano.SelectedIndexChanged += cmbTamano_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
+            label3.ForeColor = SystemColors.HotTrack;
             label3.Location = new Point(11, 403);
             label3.Name = "label3";
-            label3.Size = new Size(108, 29);
+            label3.Size = new Size(102, 27);
             label3.TabIndex = 6;
             label3.Text = "Tamaño";
             // 
@@ -140,9 +149,10 @@
             // label2
             // 
             label2.AutoSize = true;
+            label2.ForeColor = SystemColors.HotTrack;
             label2.Location = new Point(11, 290);
             label2.Name = "label2";
-            label2.Size = new Size(89, 29);
+            label2.Size = new Size(85, 27);
             label2.TabIndex = 4;
             label2.Text = "Precio";
             // 
@@ -157,33 +167,37 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.ForeColor = SystemColors.HotTrack;
             label1.Location = new Point(15, 197);
             label1.Name = "label1";
-            label1.Size = new Size(107, 29);
+            label1.Size = new Size(101, 27);
             label1.TabIndex = 2;
             label1.Text = "Nombre";
             // 
             // rdbFrio
             // 
             rdbFrio.AutoSize = true;
-            rdbFrio.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rdbFrio.Font = new Font("Arial Rounded MT Bold", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            rdbFrio.ForeColor = SystemColors.HotTrack;
             rdbFrio.Location = new Point(224, 69);
             rdbFrio.Margin = new Padding(3, 4, 3, 4);
             rdbFrio.Name = "rdbFrio";
-            rdbFrio.Size = new Size(147, 24);
+            rdbFrio.Size = new Size(143, 24);
             rdbFrio.TabIndex = 1;
             rdbFrio.TabStop = true;
             rdbFrio.Text = "Bebidas Frias";
             rdbFrio.UseVisualStyleBackColor = true;
+            rdbFrio.CheckedChanged += rdbFrio_CheckedChanged;
             // 
             // rdbCaliente
             // 
             rdbCaliente.AutoSize = true;
-            rdbCaliente.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rdbCaliente.Font = new Font("Arial Rounded MT Bold", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            rdbCaliente.ForeColor = SystemColors.HotTrack;
             rdbCaliente.Location = new Point(6, 69);
             rdbCaliente.Margin = new Padding(3, 4, 3, 4);
             rdbCaliente.Name = "rdbCaliente";
-            rdbCaliente.Size = new Size(183, 24);
+            rdbCaliente.Size = new Size(180, 24);
             rdbCaliente.TabIndex = 0;
             rdbCaliente.TabStop = true;
             rdbCaliente.Text = "Bebidas Calientes";
@@ -192,14 +206,50 @@
             // 
             // groupBox2
             // 
-            groupBox2.Location = new Point(428, 28);
+            groupBox2.BackColor = Color.Azure;
+            groupBox2.Controls.Add(lblContador);
+            groupBox2.Controls.Add(label4);
+            groupBox2.Controls.Add(txtListado);
+            groupBox2.Font = new Font("Arial Rounded MT Bold", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            groupBox2.Location = new Point(428, 15);
             groupBox2.Margin = new Padding(3, 4, 3, 4);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(3, 4, 3, 4);
-            groupBox2.Size = new Size(450, 748);
+            groupBox2.Size = new Size(450, 761);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
-            groupBox2.Text = "groupBox2";
+            groupBox2.Text = "BEBIDAS REGISTRADAS";
+            // 
+            // lblContador
+            // 
+            lblContador.AutoSize = true;
+            lblContador.ForeColor = SystemColors.Highlight;
+            lblContador.Location = new Point(30, 433);
+            lblContador.Name = "lblContador";
+            lblContador.Size = new Size(254, 27);
+            lblContador.TabIndex = 2;
+            lblContador.Text = "0 bebidas registradas";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.ForeColor = SystemColors.HotTrack;
+            label4.Location = new Point(18, 385);
+            label4.Name = "label4";
+            label4.Size = new Size(154, 27);
+            label4.TabIndex = 1;
+            label4.Text = "Descripcion:";
+            // 
+            // txtListado
+            // 
+            txtListado.BackColor = Color.AliceBlue;
+            txtListado.Location = new Point(6, 34);
+            txtListado.Multiline = true;
+            txtListado.Name = "txtListado";
+            txtListado.ReadOnly = true;
+            txtListado.ScrollBars = ScrollBars.Vertical;
+            txtListado.Size = new Size(438, 319);
+            txtListado.TabIndex = 0;
             // 
             // frmCafeteria
             // 
@@ -213,9 +263,11 @@
             Margin = new Padding(3, 4, 3, 4);
             Name = "frmCafeteria";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "frmCafeteria";
+            Text = "Registro de bebidas";
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ResumeLayout(false);
 
         }
@@ -236,5 +288,8 @@
         private System.Windows.Forms.Label lblExtra;
         private System.Windows.Forms.GroupBox groupBox2;
         private RadioButton rdbAlcohol;
+        private Label label4;
+        private TextBox txtListado;
+        private Label lblContador;
     }
 }

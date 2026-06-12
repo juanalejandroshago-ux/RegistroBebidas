@@ -25,7 +25,7 @@ namespace Calificaciones.Cafeteria
         //metodo sobreescrito(Polimorfismo)
         public override string Preparar()
         {
-            return "Preparando un : " + Nombre + " Caliente  de tamaño : " + Tamaño;
+            return "Preparando un : " + Nombre + " Caliente  de tamaño : " + Tamano;
         }
 
     }

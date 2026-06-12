@@ -20,7 +20,7 @@ namespace Ejemplo1
         }
         public override string Preparar()
         {
-            return "Preparando una : " + Nombre + " Alcoholica  de tamaño : " + Tamaño;
+            return "Preparando una : " + Nombre + " Alcoholica  de tamaño : " + Tamano;
         }
     }
 }
