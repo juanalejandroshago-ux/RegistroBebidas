@@ -224,7 +224,7 @@
             // 
             lblContador.AutoSize = true;
             lblContador.ForeColor = SystemColors.Highlight;
-            lblContador.Location = new Point(30, 433);
+            lblContador.Location = new Point(30, 557);
             lblContador.Name = "lblContador";
             lblContador.Size = new Size(254, 27);
             lblContador.TabIndex = 2;
